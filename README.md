@@ -68,7 +68,7 @@ lygl01/
 - 后台统一登录拦截：`Application/Admin/Controller/BaseController.class.php`
 - 验证码 + Session 鉴权 + IP 白名单：`Application/Admin/Model/UserModel.class.php`
 - 公共辅助函数：导航高亮 `is_active()`、Bootstrap 分页适配 `bootstrap_page_style()`、多编码字符串截取 `msubstr()`、反馈表自动建表 `ensure_feedback_tables()`、上传路径转换 `get_file_url()`
-- 完整开发文档正在整理重排，待确认后单独发布到 docs/ 目录。
+- 完整开发文档见 [docs/开发文档.md](docs/开发文档.md)。
 
 ## 许可
 
