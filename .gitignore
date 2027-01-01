@@ -1,0 +1,16 @@
+# 运行时与上传缓存
+Application/Runtime/
+Uploads/
+*.log
+*.tmp
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# 本地私密配置（如后续引入）
+.env
+.env.local
+config.local.php
