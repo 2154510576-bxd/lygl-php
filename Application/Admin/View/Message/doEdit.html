@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <title>景点修改</title>
+    <link rel="stylesheet" href="__ROOT__/Public/Static/css/admin.css">
+    <style>
+        .section-label { display: block; font-size: 13px; color: var(--gray-600); font-weight: 500; margin-bottom: 10px; }
+        .file-divider { height: 1px; background: var(--gray-200); margin: 16px 0; border: 0; }
+        .form-check { margin-top: 10px; }
+        .form-check input[type="checkbox"] { margin-right: 8px; accent-color: var(--primary); }
+        .form-check-label { color: var(--gray-600); font-size: 14px; }
+        .empty-tip { color: var(--gray-400); font-size: 14px; }
+    </style>
+</head>
+<body>
+<div class="page-card narrow">
+    <h5 class="page-title">景点修改</h5>
+    <p class="page-subtitle">编辑景点信息并保存</p>
+    <hr class="divider">
+    <form action="{:U('Message/doEdit')}" method="post" enctype="multipart/form-data">
+        <div class="form-group">
+            <label>景点类型</label>
+            <select class="form-control" name="type">
+                <option value="0">请选择信息类型</option>
+                <option value="1" <eq name="data.type" value="1">selected</eq>>观光</option>
+                <option value="2" <eq name="data.type" value="2">selected</eq>>娱乐</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>所属城市</label>
+            <select class="form-control" name="city">
+                <option value="0">请选择城市</option>
+                <foreach name="cities" item="city">
+                    <option value="{$city.id}" <eq name="data.city" value="$city.id">selected</eq>>{$city.name}</option>
+                </foreach>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>景点名称</label>
+            <input type="text" class="form-control" placeholder="景点名称" name="content" value="{$data.content}">
+        </div>
+        <div class="form-group">
+            <label>景点描述</label>
+            <textarea class="form-control" placeholder="景点信息内容" rows="4" name="description">{$data.description}</textarea>
+        </div>
+        <div class="form-group">
+            <label>是否热门</label>
+            <select class="form-control" name="hot">
+                <option value="0" <eq name="data.hot" value="0">selected</eq>>普通景点</option>
+                <option value="1" <eq name="data.hot" value="1">selected</eq>>热门景点</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <span class="section-label">文件管理</span>
+            <div class="file-box">
+                <if condition="$data.file">
+                    <div class="file-preview">
+                        <if condition="$data['file']['filetype'] eq 'image'">
+                            <img src="__ROOT__/{$data.file.savepath}">
+                        <else />
+                            <p>{$data.file.filename}</p>
+                        </if>
+                        <div class="form-check">
+                            <label class="form-check-label">
+                                <input type="checkbox" name="del_file" value="1"> 删除原文件
+                            </label>
+                        </div>
+                    </div>
+                    <hr class="file-divider">
+                <else />
+                    <p class="empty-tip">暂无上传文件</p>
+                </if>
+                <div style="margin-top:12px;">
+                    <label class="section-label">更换新文件（可选）：</label>
+                    <input type="file" name="file">
+                </div>
+            </div>
+        </div>
+        <input type="hidden" name="old_file_id" value="{$data.file.id|default=0}">
+        <input type="hidden" name="id" value="{$data.id}">
+        <div class="btn-group" style="margin-top:24px;">
+            <button type="submit" class="btn btn-primary">保存修改</button>
+            <button type="button" class="btn btn-outline" onclick="history.back()">返回</button>
+        </div>
+    </form>
+</div>
+</body>
+</html>

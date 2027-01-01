@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>攻略管理</title>
+    <link rel="stylesheet" href="__ROOT__/Public/Static/css/admin.css">
+</head>
+<body>
+    <div class="page-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <h5 class="page-title">攻略管理</h5>
+            <a href="/Admin/Guide/add" class="btn btn-primary">添加攻略</a>
+        </div>
+        <p class="page-subtitle">管理旅游攻略信息</p>
+        <hr class="divider">
+        <form action="/Admin/Guide/index" method="get">
+            <div class="filter-bar">
+                <select name="city_id" class="form-control">
+                    <option value="0">全部城市</option>
+                    <?php if(is_array($cities)) foreach($cities as $c) { ?>
+                    <option value="<?php echo $c['id']; ?>" <?php if($city_id == $c['id']) echo 'selected'; ?>><?php echo $c['name']; ?></option>
+                    <?php } ?>
+                </select>
+                <button class="btn btn-primary" type="submit">筛选</button>
+            </div>
+        </form>
+        <div class="table-wrap">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>标题</th>
+                        <th>所属城市</th>
+                        <th>天数</th>
+                        <th>难度</th>
+                        <th>浏览</th>
+                        <th>热门</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if(is_array($list)) foreach($list as $vo) { ?>
+                    <tr>
+                        <td><?php echo $vo['id']; ?></td>
+                        <td><strong><?php echo $vo['title']; ?></strong></td>
+                        <td><?php echo $vo['city_name']; ?></td>
+                        <td><?php echo $vo['days']; ?>天</td>
+                        <td><span class="badge badge-info"><?php echo $vo['difficulty']; ?></span></td>
+                        <td><?php echo $vo['views']; ?></td>
+                        <td><?php echo $vo['hot'] ? '<span class="badge badge-warning">热门</span>' : '<span class="badge badge-gray">普通</span>'; ?></td>
+                        <td>
+                            <span class="row-action">
+                                <a href="/Admin/Guide/edit/id/<?php echo $vo['id']; ?>">编辑</a>
+                                <a href="javascript:;" onclick="deleteGuide(<?php echo $vo['id']; ?>)">删除</a>
+                            </span>
+                        </td>
+                    </tr>
+                    <?php } else { ?>
+                    <tr>
+                        <td colspan="8" class="empty-state"><div class="text">暂无数据</div></td>
+                    </tr>
+                    <?php } ?>
+                </tbody>
+            </table>
+        </div>
+        <div class="pagination-wrap">
+            <?php echo $pageHtml; ?>
+        </div>
+    </div>
+    <script>
+    function deleteGuide(id) {
+        if (confirm('确定要删除这个攻略吗？')) {
+            window.location.href = '/Admin/Guide/delete?id=' + id;
+        }
+    }
+    </script>
+</body>
+</html>

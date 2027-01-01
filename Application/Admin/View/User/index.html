@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户管理</title>
+    <link rel="stylesheet" href="__ROOT__/Public/Static/css/admin.css">
+</head>
+<body>
+    <div class="page-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <h5 class="page-title">用户管理</h5>
+            <a href="{:U('User/add')}" class="btn btn-primary">添加用户</a>
+        </div>
+        <p class="page-subtitle">管理系统用户列表</p>
+        <hr class="divider">
+        <div class="table-wrap">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>用户名</th>
+                        <th>角色</th>
+                        <th>创建时间</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <volist name="list" id="vo">
+                    <tr>
+                        <td>{$vo.id}</td>
+                        <td><strong>{$vo.username}</strong></td>
+                        <td><span class="badge {$vo.role==1?'badge-info':'badge-gray'}"><if condition="$vo.role eq 1">管理员<else/>普通用户</if></span></td>
+                        <td>{$vo.create_time}</td>
+                        <td>
+                            <span class="row-action">
+                                <a href="{:U('User/edit', array('id'=>$vo.id))}">编辑</a>
+                                <a href="javascript:;" onclick="deleteUser({$vo.id})">删除</a>
+                            </span>
+                        </td>
+                    </tr>
+                    </volist>
+                    <empty name="list">
+                    <tr>
+                        <td colspan="5" class="empty-state"><div class="text">暂无数据</div></td>
+                    </tr>
+                    </empty>
+                </tbody>
+            </table>
+        </div>
+        <div class="pagination-wrap">
+            {$pageHtml}
+        </div>
+    </div>
+    <script>
+    function deleteUser(id) {
+        if (confirm('确定要删除这个用户吗？')) {
+            window.location.href = '{:U("User/delete")}?id=' + id;
+        }
+    }
+    </script>
+</body>
+</html>

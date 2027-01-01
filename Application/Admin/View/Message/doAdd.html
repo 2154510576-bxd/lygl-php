@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <title>景点添加</title>
+    <link rel="stylesheet" href="__ROOT__/Public/Static/css/admin.css">
+</head>
+<body>
+<div class="page-card narrow">
+    <h5 class="page-title">景点添加</h5>
+    <p class="page-subtitle">填写景点信息后点击提交</p>
+    <hr class="divider">
+    <form action="{:U('Message/doAdd')}" method="post" enctype="multipart/form-data">
+        <div class="form-group">
+            <label>景点类型</label>
+            <select class="form-control" name="type">
+                <option value="0">请选择景点类型</option>
+                <option value="1">观光</option>
+                <option value="2">娱乐</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>所属城市</label>
+            <select class="form-control" name="city">
+                <option value="0">请选择城市</option>
+                <foreach name="cities" item="city">
+                    <option value="{$city.id}">{$city.name}</option>
+                </foreach>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>景点名称</label>
+            <input type="text" class="form-control" placeholder="请输入景点名称" name="content" required>
+        </div>
+        <div class="form-group">
+            <label>景点描述</label>
+            <textarea class="form-control" placeholder="请输入景点信息内容" rows="4" name="description"></textarea>
+        </div>
+        <div class="form-group">
+            <label>是否热门</label>
+            <select class="form-control" name="hot">
+                <option value="0">普通景点</option>
+                <option value="1">热门景点</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>封面图片</label>
+            <div class="file-upload-wrap">
+                <input type="file" name="file">
+            </div>
+        </div>
+        <div class="btn-group" style="margin-top:24px;">
+            <button type="submit" class="btn btn-primary">添加景点</button>
+            <button type="button" class="btn btn-outline" onclick="history.back()">返回</button>
+        </div>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>城市管理</title>
+    <link rel="stylesheet" href="__ROOT__/Public/Static/css/admin.css">
+</head>
+<body>
+    <div class="page-card">
+        <h5 class="page-title">城市管理</h5>
+        <p class="page-subtitle">管理景点所属城市信息</p>
+        <hr class="divider">
+        <div style="margin-bottom:24px;">
+            <a href="{:U('City/doAdd')}" class="btn btn-primary">添加城市</a>
+        </div>
+        <div class="table-wrap">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th style="width:100px;">ID</th>
+                        <th>城市名称</th>
+                        <th style="width:120px;">管理</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <foreach name="data" item="vo">
+                        <tr>
+                            <td>{$vo.id}</td>
+                            <td><strong>{$vo.name}</strong></td>
+                            <td>
+                                <a href="{:U('City/doDel',array('id'=>$vo['id']))}" class="btn btn-sm btn-danger" onclick="return confirm('确认删除吗？')">删除</a>
+                            </td>
+                        </tr>
+                    </foreach>
+                </tbody>
+            </table>
+        </div>
+        <div class="pagination-wrap">
+            {$pageHtml}
+        </div>
+    </div>
+</body>
+</html>

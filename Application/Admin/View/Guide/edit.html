@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>编辑攻略</title>
+    <link rel="stylesheet" href="__ROOT__/Public/Static/css/admin.css">
+</head>
+<body>
+    <div class="page-card narrow">
+        <h5 class="page-title">编辑攻略</h5>
+        <p class="page-subtitle">修改攻略信息</p>
+        <hr class="divider">
+        <form action="{:U('Guide/edit',array('id'=>$guide.id))}" method="post">
+            <div class="form-group">
+                <label>所属城市</label>
+                <select name="city_id" class="form-control" required>
+                    <option value="">请选择城市</option>
+                    <volist name="cities" id="c">
+                        <option value="{$c.id}" <if condition="$guide.city_id eq $c.id">selected</if>>{$c.name}</option>
+                    </volist>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>攻略标题</label>
+                <input type="text" name="title" class="form-control" value="{$guide.title}" required>
+            </div>
+            <div class="form-group">
+                <label>简介</label>
+                <textarea name="summary" class="form-control" rows="2">{$guide.summary}</textarea>
+            </div>
+            <div class="form-group">
+                <label>详细内容</label>
+                <textarea name="content" class="form-control" rows="5">{$guide.content}</textarea>
+            </div>
+            <div class="form-group">
+                <label>行程天数</label>
+                <input type="number" name="days" class="form-control" value="{$guide.days}" min="1">
+            </div>
+            <div class="form-group">
+                <label>难度等级</label>
+                <select name="difficulty" class="form-control">
+                    <option value="简单" <if condition="$guide.difficulty eq '简单'">selected</if>>简单</option>
+                    <option value="中等" <if condition="$guide.difficulty eq '中等'">selected</if>>中等</option>
+                    <option value="困难" <if condition="$guide.difficulty eq '困难'">selected</if>>困难</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label style="display:flex;align-items:center;gap:8px;">
+                    <input type="checkbox" name="is_hot" value="1" style="accent-color:var(--primary);" <if condition="$guide.is_hot eq 1">checked</if>> 设为热门攻略
+                </label>
+            </div>
+            <div class="form-group">
+                <label>排序</label>
+                <input type="number" name="sort" class="form-control" value="{$guide.sort}">
+            </div>
+            <div class="btn-group" style="margin-top:24px;">
+                <button type="submit" class="btn btn-primary">保存</button>
+                <a href="{:U('Guide/index')}" class="btn btn-outline">返回</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

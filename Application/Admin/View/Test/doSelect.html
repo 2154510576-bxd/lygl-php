@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title></title>
+</head>
+<body>
+    单行查询：
+    <h3>ID : {$data.id}</h3>
+    <h3>用户名: {$data.username}</h3>
+    <h3>密码: {$data.password}</h3>
+    <hr>
+    多行查询:
+    <foreach name="list" item="data">
+        <h3>ID :{$data.id}</h3>
+        <h3>用户名: {$data.username}</h3>
+        <h3>密码: {$data.password}</h3>
+    </foreach>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>密码修改</title>
+    <link rel="stylesheet" href="__ROOT__/Public/Static/css/admin.css">
+</head>
+<body>
+<div class="page-card narrow">
+    <h5 class="page-title">密码修改</h5>
+    <p class="page-subtitle">更新当前账号的登录密码</p>
+    <hr class="divider">
+    <form action="" method="post">
+        <div class="form-group">
+            <label>原始密码</label>
+            <input type="password" class="form-control" name="oldpwd" id="oldpwd" placeholder="请输入原始密码" required>
+        </div>
+        <div class="form-group">
+            <label>新密码（6-20位字母或数字）</label>
+            <input type="password" class="form-control" name="newpwd" id="newpwd" placeholder="请输入新密码" required>
+        </div>
+        <div class="form-group">
+            <label>确认新密码</label>
+            <input type="password" class="form-control" name="repwd" id="repwd" placeholder="再次输入新密码" required>
+        </div>
+        <div class="btn-group" style="margin-top:24px;">
+            <button type="submit" class="btn btn-primary">修改密码</button>
+            <button type="button" class="btn btn-outline" onclick="history.back()">返回</button>
+        </div>
+    </form>
+</div>
+</body>
+</html>

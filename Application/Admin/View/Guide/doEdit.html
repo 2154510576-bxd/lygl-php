@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>编辑攻略</title>
+    <link rel="stylesheet" href="__ROOT__/Public/Static/css/admin.css">
+</head>
+<body>
+    <div class="page-card narrow">
+        <h5 class="page-title">编辑攻略</h5>
+        <p class="page-subtitle">修改攻略信息并保存</p>
+        <hr class="divider">
+        <form action="{:U('Guide/doEdit')}" method="post">
+            <input type="hidden" name="id" value="{$data.id}">
+            <div class="form-group">
+                <label>攻略标题</label>
+                <input type="text" class="form-control" placeholder="请输入攻略标题" name="title" value="{$data.title}" required>
+            </div>
+            <div class="form-group">
+                <label>所属城市</label>
+                <select class="form-control" name="city_id">
+                    <option value="0">请选择城市</option>
+                    <foreach name="cities" item="c">
+                        <option value="{$c.id}" <if condition="$data['city_id'] eq $c['id']">selected</if>>{$c.name}</option>
+                    </foreach>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>行程天数</label>
+                <input type="number" class="form-control" placeholder="请输入天数" name="days" min="1" value="{$data.days}">
+            </div>
+            <div class="form-group">
+                <label>难度等级</label>
+                <select class="form-control" name="difficulty">
+                    <option value="简单" <if condition="$data['difficulty'] eq '简单'">selected</if>>简单</option>
+                    <option value="中等" <if condition="$data['difficulty'] eq '中等'">selected</if>>中等</option>
+                    <option value="困难" <if condition="$data['difficulty'] eq '困难'">selected</if>>困难</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>是否热门</label>
+                <select class="form-control" name="hot">
+                    <option value="0" <if condition="$data['hot'] eq 0">selected</if>>普通</option>
+                    <option value="1" <if condition="$data['hot'] eq 1">selected</if>>热门</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>攻略描述</label>
+                <textarea class="form-control" placeholder="请输入攻略描述" rows="3" name="description">{$data.description}</textarea>
+            </div>
+            <div class="form-group">
+                <label>攻略详情</label>
+                <textarea class="form-control" placeholder="请输入攻略详情" rows="5" name="content">{$data.content}</textarea>
+            </div>
+            <div class="btn-group" style="margin-top:24px;">
+                <button type="submit" class="btn btn-primary">保存修改</button>
+                <button type="button" class="btn btn-outline" onclick="history.back()">返回</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

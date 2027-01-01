@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!--
+  视图文件：操作成功提示页面（ThinkPHP 成功跳转模板）
+  功能：当后台操作成功时，显示成功信息、等待秒数，并自动跳转到指定 URL
+  对应控制器中的 $this->success('成功信息', '跳转URL', 等待秒数)
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 视口设置，确保移动设备正确缩放 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>操作成功</title>
+    <!-- 加载后台公共样式文件 -->
+    <link rel="stylesheet" href="__ROOT__/Public/Static/css/admin.css">
+    <style>
+        /* 使 body 内容垂直水平居中，最小高度为视口高度 */
+        body { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+    </style>
+</head>
+<body>
+
+    <!--
+      状态卡片容器：展示成功图标、标题、详细信息和倒计时跳转
+    -->
+    <div class="status-card">
+
+        <!-- 成功图标区域，使用 'success' 类显示绿色样式，图标为 ✓ -->
+        <div class="status-icon success">&#10003;</div>
+
+        <!-- 固定标题：操作成功 -->
+        <h1 class="status-title">操作成功</h1>
+
+        <!--
+          {$msg} 是 ThinkPHP 模板变量，由控制器传递的成功提示信息
+          例如：'登录成功，正在跳转...'
+        -->
+        <p class="status-msg">{$msg}</p>
+
+        <!--
+          底部信息：显示倒计时秒数和手动跳转链接
+        -->
+        <p class="status-footer">
+            <!--
+              {$wait} 是 ThinkPHP 模板变量，表示等待秒数（默认 3）
+              id="countdown" 用于 JavaScript 获取并更新倒计时数字
+            -->
+            <span class="countdown-num" id="countdown">{$wait}</span> 秒后自动跳转，或
+            <!--
+              {$url} 是 ThinkPHP 模板变量，表示跳转的目标 URL
+              由控制器通过 U() 生成，如 U('Admin/Index/index')
+            -->
+            <a href="{$url}">点击这里</a>立即跳转
+        </p>
+    </div>
+
+    <!--
+      前端 JavaScript 倒计时逻辑
+      实现自动跳转，并实时更新显示剩余秒数
+    -->
+    <script>
+        /**
+         * 获取页面中倒计时数字元素（id="countdown"）的文本内容，并转为整数
+         * @var {number} s 剩余秒数，初始值来自服务器端模板变量 {$wait}
+         */
+        var s = parseInt(document.getElementById('countdown').textContent);
+
+        /**
+         * 设置一个定时器，每秒执行一次
+         * @var {number} t 定时器句柄，用于在倒计时归零时清除
+         */
+        var t = setInterval(function() {
+            s--; // 剩余秒数减 1
+            // 更新页面显示的秒数
+            document.getElementById('countdown').textContent = s;
+            // 当剩余秒数 ≤ 0 时，清除定时器，并跳转到指定 URL（{$url}）
+            if (s <= 0) {
+                clearInterval(t);
+                window.location.href = '{$url}';
+            }
+        }, 1000); // 每 1000 毫秒（1 秒）执行一次
+    </script>
+</body>
+</html>

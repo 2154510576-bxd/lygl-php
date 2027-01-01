@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>编辑用户</title>
+    <link rel="stylesheet" href="__ROOT__/Public/Static/css/admin.css">
+</head>
+<body>
+    <div class="page-card narrow">
+        <h5 class="page-title">编辑用户</h5>
+        <p class="page-subtitle">修改用户信息</p>
+        <hr class="divider">
+        <form action="{:U('User/edit',array('id'=>$user.id))}" method="post">
+            <div class="form-group">
+                <label>用户名</label>
+                <input type="text" name="username" class="form-control" value="{$user.username}" required>
+            </div>
+            <div class="form-group">
+                <label>密码（不修改请留空）</label>
+                <input type="password" name="password" class="form-control" placeholder="留空则不修改">
+            </div>
+            <div class="form-group">
+                <label>角色</label>
+                <select name="role" class="form-control">
+                    <option value="1" <if condition="$user.role eq 1">selected</if>>管理员</option>
+                    <option value="2" <if condition="$user.role eq 2">selected</if>>普通用户</option>
+                </select>
+            </div>
+            <div class="btn-group" style="margin-top:24px;">
+                <button type="submit" class="btn btn-primary">保存</button>
+                <a href="{:U('User/index')}" class="btn btn-outline">返回</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

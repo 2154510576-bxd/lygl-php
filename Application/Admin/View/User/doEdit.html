@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <title>编辑用户</title>
+    <link rel="stylesheet" href="__ROOT__/Public/Static/css/admin.css">
+</head>
+<body>
+<div class="page-card narrow">
+    <h5 class="page-title">编辑用户</h5>
+    <p class="page-subtitle">修改用户角色信息</p>
+    <hr class="divider">
+    <form method="post">
+        <input type="hidden" name="id" value="{$info.id}">
+        <div class="info-line">
+            用户名：<strong>{$info.username}</strong> &nbsp;|&nbsp; 当前角色：<span class="badge {$info.role==1?'badge-info':'badge-gray'}">{$info.role==1?'超级管理员':'普通管理员'}</span>
+        </div>
+        <if condition="$info.username eq 'admin'">
+            <div class="info-line" style="color:rgba(255,255,255,0.55);font-size:13px;margin-top:10px;">
+                <span class="badge badge-info">超级管理员</span>&nbsp;admin 账号角色固定，不可修改
+            </div>
+            <div class="form-group" style="margin-top:16px;">
+                <label>选择角色</label>
+                <input type="text" class="form-control" value="超级管理员" readonly style="cursor:not-allowed;">
+            </div>
+            <div class="btn-group" style="margin-top:24px;">
+                <button type="button" class="btn btn-primary" onclick="history.back()">返回</button>
+            </div>
+        <else />
+            <div class="form-group">
+                <label>选择角色</label>
+                <select name="role" class="form-control">
+                    <option value="1" {$info.role==1?'selected':''}>超级管理员</option>
+                    <option value="2" {$info.role==2?'selected':''}>普通管理员</option>
+                </select>
+            </div>
+            <div class="btn-group" style="margin-top:24px;">
+                <button type="submit" class="btn btn-primary">保存修改</button>
+                <button type="button" class="btn btn-outline" onclick="history.back()">返回</button>
+            </div>
+        </if>
+    </form>
+</div>
+</body>
+</html>

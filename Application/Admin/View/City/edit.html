@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>编辑城市</title>
+    <link rel="stylesheet" href="__ROOT__/Public/Static/css/admin.css">
+</head>
+<body>
+    <div class="page-card narrow">
+        <h5 class="page-title">编辑城市</h5>
+        <p class="page-subtitle">修改城市信息</p>
+        <hr class="divider">
+        <form action="/Admin/City/edit/id/<?php echo $city['id']; ?>" method="post">
+            <div class="form-group">
+                <label>城市名称</label>
+                <input type="text" name="name" class="form-control" value="<?php echo $city['name']; ?>" required>
+            </div>
+            <div class="form-group">
+                <label>省份</label>
+                <input type="text" name="province" class="form-control" value="<?php echo $city['province']; ?>">
+            </div>
+            <div class="form-group">
+                <label>简介</label>
+                <textarea name="description" class="form-control" rows="2"><?php echo $city['description']; ?></textarea>
+            </div>
+            <div class="form-group">
+                <label>详细介绍</label>
+                <textarea name="content" class="form-control" rows="4"><?php echo $city['content']; ?></textarea>
+            </div>
+            <div class="form-group">
+                <label>排序</label>
+                <input type="number" name="sort" class="form-control" value="<?php echo $city['sort']; ?>">
+            </div>
+            <div class="form-group">
+                <label style="display:flex;align-items:center;gap:8px;">
+                    <input type="checkbox" name="hot" value="1" style="accent-color:var(--primary);" <?php echo $city['hot'] ? 'checked' : ''; ?>> 设为热门城市
+                </label>
+            </div>
+            <div class="btn-group" style="margin-top:24px;">
+                <button type="submit" class="btn btn-primary">保存</button>
+                <a href="/Admin/City/index" class="btn btn-outline">返回</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

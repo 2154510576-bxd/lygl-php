@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <title>用户添加</title>
+    <link rel="stylesheet" href="__ROOT__/Public/Static/css/admin.css">
+</head>
+<body>
+    <div class="page-card narrow">
+        <h5 class="page-title">用户添加</h5>
+        <p class="page-subtitle">新建系统用户账号</p>
+        <hr class="divider">
+        <form action="{:U('User/doAdd')}" method="post">
+            <div class="form-group">
+                <label>用户名</label>
+                <input type="text" class="form-control" placeholder="请输入用户名" name="username" required>
+            </div>
+            <div class="form-group">
+                <label>密码</label>
+                <input type="password" class="form-control" placeholder="请输入密码" name="password" required>
+            </div>
+            <div class="form-group">
+                <label>确认密码</label>
+                <input type="password" class="form-control" placeholder="再次输入密码" name="repassword" required>
+            </div>
+            <div class="btn-group" style="margin-top:24px;">
+                <button type="submit" class="btn btn-primary">添加用户</button>
+                <button type="button" class="btn btn-outline" onclick="history.back()">返回</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

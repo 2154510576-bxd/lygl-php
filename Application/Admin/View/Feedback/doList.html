@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>反馈管理</title>
+    <link rel="stylesheet" href="__ROOT__/Public/Static/css/admin.css">
+    <style>
+        .reply-cell { font-size: 12px; line-height: 1.6; }
+        .reply-cell .reply-item-cell {
+            padding: 6px 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 4px;
+            margin-bottom: 6px;
+        }
+        .reply-cell .reply-item-cell:last-child { margin-bottom: 0; }
+        .reply-cell .reply-name { color: rgba(255, 255, 255, 0.9); font-weight: 600; margin-right: 8px; }
+        .reply-cell .reply-time { color: rgba(255, 255, 255, 0.45); }
+        .reply-cell .reply-del-link { color: #f87171; margin-left: 8px; text-decoration: none; }
+        .reply-empty { color: rgba(255, 255, 255, 0.45); font-style: italic; }
+        .reply-count-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-left: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-card">
+        <h5 class="page-title">反馈管理</h5>
+        <p class="page-subtitle">查看并回复用户反馈</p>
+        <hr class="divider">
+        <form action="{:U('Feedback/doList')}" method="get" style="margin-bottom:20px;">
+            <select class="form-control" name="type" style="display:inline-block;width:160px;">
+                <option value="0" <if condition="$type eq 0">selected</if>>全部类型</option>
+                <option value="1" <if condition="$type eq 1">selected</if>>咨询</option>
+                <option value="2" <if condition="$type eq 2">selected</if>>建议</option>
+                <option value="3" <if condition="$type eq 3">selected</if>>投诉</option>
+            </select>
+            <button type="submit" class="btn btn-primary">查询</button>
+        </form>
+        <div class="table-wrap">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th style="width:60px;">ID</th>
+                        <th style="width:100px;">姓名</th>
+                        <th style="width:130px;">联系电话</th>
+                        <th style="width:80px;">类型</th>
+                        <th>反馈内容</th>
+                        <th style="width:320px;">官方回复</th>
+                        <th style="width:160px;">提交时间</th>
+                        <th style="width:140px;">管理</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <foreach name="data" item="vo">
+                        <tr>
+                            <td>{$vo.id}</td>
+                            <td>{$vo.name|default='匿名'}</td>
+                            <td>{$vo.phone|default='-'}</td>
+                            <td>
+                                <if condition="$vo['type'] eq 1"><span class="badge badge-info">咨询</span></if>
+                                <if condition="$vo['type'] eq 2"><span class="badge badge-success">建议</span></if>
+                                <if condition="$vo['type'] eq 3"><span class="badge badge-warning">投诉</span></if>
+                            </td>
+                            <td style="max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{$vo.content}</td>
+                            <td>
+                                <div class="reply-cell">
+                                    <if condition="$vo['reply_count'] gt 0">
+                                        <foreach name="vo.replies" item="reply">
+                                            <div class="reply-item-cell">
+                                                <span class="reply-name">{$reply.name|default='官方回复'}</span>
+                                                <span>{$reply.content}</span>
+                                                <div>
+                                                    <span class="reply-time">{$reply.create_time|default='未知时间'}</span>
+                                                    <a href="{:U('Feedback/delReply',array('id'=>$reply['id']))}" class="reply-del-link" onclick="return confirm('确认删除此回复吗？')">删除</a>
+                                                </div>
+                                            </div>
+                                        </foreach>
+                                    <else/>
+                                        <span class="reply-empty">暂无回复</span>
+                                    </if>
+                                </div>
+                            </td>
+                            <td>{$vo.create_time|default='未知'}</td>
+                            <td>
+                                <span class="row-action">
+                                    <a href="{:U('Feedback/doReply',array('id'=>$vo['id']))}">回复</a>
+                                    <a href="{:U('Feedback/doDel',array('id'=>$vo['id']))}" onclick="return confirm('确认删除该反馈及其所有回复吗？')">删除</a>
+                                </span>
+                            </td>
+                        </tr>
+                    </foreach>
+                </tbody>
+            </table>
+        </div>
+        <div class="pagination-wrap">
+            {$pageHtml}
+        </div>
+    </div>
+</body>
+</html>

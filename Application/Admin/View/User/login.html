@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后台管理登录</title>
+    <link rel="stylesheet" href="__ROOT__/Public/Static/css/admin.css">
+    <script>
+        if (window.top !== window.self) { window.top.location.href = window.location.href; }
+    </script>
+    <style>
+        body { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <h4>旅游管理后台</h4>
+        <form action="{:U('checklogin')}" method="post">
+            <div class="form-group">
+                <label>管理员账号</label>
+                <input type="text" name="username" class="form-control" placeholder="请输入管理员账号" required>
+            </div>
+            <div class="form-group">
+                <label>管理员密码</label>
+                <input type="password" name="password" class="form-control" placeholder="请输入管理员密码" required>
+            </div>
+            <div class="form-group">
+                <label>验证码</label>
+                <div class="captcha-row">
+                    <input type="text" name="captcha" maxlength="4" class="form-control" placeholder="请输入验证码">
+                    <img src="{:U('Admin/User/captcha')}" class="captcha-img" onclick="this.src='captcha?'+Math.random()" />
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:11px;margin-top:8px;">登 录</button>
+            <button type="button" class="btn btn-outline" style="width:100%;justify-content:center;padding:11px;margin-top:10px;" onclick="history.back()">返 回</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!--
+  视图文件：后台管理主布局页面（Admin/Index/index 或类似）
+  功能：提供后台管理系统的整体框架，包含顶部栏、侧边栏导航、内容区（iframe）和底部
+  使用的模板引擎：ThinkPHP 模板语法，包含 U 函数生成 URL
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后台管理</title>
+    <!-- 加载公共 CSS 样式文件（后台基础样式） -->
+    <link rel="stylesheet" href="__ROOT__/Public/Static/css/admin.css">
+    <style>
+        /* 自定义样式：为侧边栏链接中的图标设置字体样式（非斜体） */
+        .sidebar-link .icon { font-style: normal; }
+    </style>
+</head>
+<body>
+    <!-- 整个后台管理的容器 shell -->
+    <div class="admin-shell">
+
+        <!-- ========== 顶部栏（Topbar） ========== -->
+        <div class="admin-topbar">
+            <!-- 品牌/系统名称区域 -->
+            <div class="brand">
+                <span>旅游管理后台</span>
+            </div>
+            <!-- 用户信息区域：显示当前登录的用户名 -->
+            <div class="user-info">
+                <!-- {$Think.session.username} 是 ThinkPHP 模板变量，输出会话中存储的 username -->
+                <span>{$Think.session.username}</span>
+            </div>
+        </div>
+
+        <!-- ========== 主体区域（包含侧边栏和内容区） ========== -->
+        <div class="admin-body">
+
+            <!-- ===== 侧边栏（Sidebar） ===== -->
+            <div class="admin-sidebar">
+
+                <!-- 导航区块（查看首页） -->
+                <div class="sidebar-section">
+                    <div class="sidebar-title">导航</div>
+                    <!-- target="_top" 跳出框架，在顶层窗口打开首页 -->
+                    <a href="/" target="_top" class="sidebar-link">
+                        <span class="icon">&#9750;</span> 查看首页
+                    </a>
+                </div>
+                <div class="sidebar-divider"></div>
+
+                <!-- 景点管理区块 -->
+                <div class="sidebar-section">
+                    <div class="sidebar-title">景点管理</div>
+                    <!--
+                      U('Message/doList') 生成 Admin 模块 Message 控制器的 doList 动作 URL
+                      target="right" 在右侧 iframe（name="right"）中打开
+                      当当前控制器为 Message 且动作为 doList 时，添加 active 类高亮
+                    -->
+                    <a href="{:U('Message/doList')}" target="right" class="sidebar-link {:CONTROLLER_NAME=='Message'&&ACTION_NAME=='doList'?'active':''}">
+                        <span class="icon">&#9776;</span> 景点管理
+                    </a>
+                </div>
+                <div class="sidebar-divider"></div>
+
+                <!-- 城市管理区块 -->
+                <div class="sidebar-section">
+                    <div class="sidebar-title">城市管理</div>
+                    <!--
+                      当控制器为 City 时高亮（不限制动作，因为该控制器可能只有一个列表页）
+                    -->
+                    <a href="{:U('City/doList')}" target="right" class="sidebar-link {:CONTROLLER_NAME=='City'?'active':''}">
+                        <span class="icon">&#9873;</span> 城市管理
+                    </a>
+                </div>
+                <div class="sidebar-divider"></div>
+
+                <!-- 攻略管理区块 -->
+                <div class="sidebar-section">
+                    <div class="sidebar-title">攻略管理</div>
+                    <a href="{:U('Guide/doList')}" target="right" class="sidebar-link {:CONTROLLER_NAME=='Guide'&&ACTION_NAME=='doList'?'active':''}">
+                        <span class="icon">&#9776;</span> 攻略管理
+                    </a>
+                </div>
+                <div class="sidebar-divider"></div>
+
+                <!-- 反馈管理区块 -->
+                <div class="sidebar-section">
+                    <div class="sidebar-title">反馈管理</div>
+                    <a href="{:U('Feedback/doList')}" target="right" class="sidebar-link {:CONTROLLER_NAME=='Feedback'&&ACTION_NAME=='doList'?'active':''}">
+                        <span class="icon">&#9993;</span> 反馈管理
+                    </a>
+                </div>
+                <div class="sidebar-divider"></div>
+
+                <!-- 用户管理区块（包含用户列表和密码修改） -->
+                <div class="sidebar-section">
+                    <div class="sidebar-title">用户管理</div>
+                    <!-- 用户列表链接 -->
+                    <a href="{:U('User/doList')}" target="right" class="sidebar-link {:CONTROLLER_NAME=='User'&&ACTION_NAME=='doList'?'active':''}">
+                        <span class="icon">&#9776;</span> 用户管理
+                    </a>
+                    <!-- 密码修改链接 -->
+                    <a href="{:U('User/changePwd')}" target="right" class="sidebar-link {:CONTROLLER_NAME=='User'&&ACTION_NAME=='changePwd'?'active':''}">
+                        <span class="icon">&#9881;</span> 密码修改
+                    </a>
+                </div>
+                <div class="sidebar-divider"></div>
+
+                <!-- 账户操作区块（退出登录） -->
+                <div class="sidebar-section">
+                    <div class="sidebar-title">账户</div>
+                    <!-- 退出登录链接：调用 User 控制器的 logout 方法，无需 target，将覆盖整个页面 -->
+                    <a href="{:U('User/logout')}" class="sidebar-link">
+                        <span class="icon">&#10140;</span> 退出登录
+                    </a>
+                </div>
+            </div>
+
+            <!-- ===== 内容区（Content） ===== -->
+            <div class="admin-content">
+                <!--
+                  iframe 用于展示各个功能模块的页面
+                  name="right" 与侧边栏链接的 target="right" 对应
+                  src 初始为空，点击侧边栏链接时加载相应页面
+                -->
+                <iframe src="" frameborder="0" name="right" class="content-iframe"></iframe>
+            </div>
+        </div>
+
+        <!-- ========== 底部页脚（Footer） ========== -->
+        <div class="admin-footer">
+            <!-- PHP 代码直接输出当前日期时间，格式为 Y-m-d H:i -->
+            <p>旅游管理后台 · 城市景点和旅游攻略 · <?php echo date('Y-m-d H:i'); ?></p>
+        </div>
+    </div>
+</body>
+</html>

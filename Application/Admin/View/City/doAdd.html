@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>添加城市</title>
+    <link rel="stylesheet" href="__ROOT__/Public/Static/css/admin.css">
+</head>
+<body>
+    <div class="page-card narrow">
+        <h5 class="page-title">添加城市</h5>
+        <p class="page-subtitle">新增景点所属城市</p>
+        <hr class="divider">
+        <form action="{:U('City/doAdd')}" method="post">
+            <div class="form-group">
+                <label>城市名称</label>
+                <input type="text" class="form-control" placeholder="请输入城市名称" name="name" required>
+            </div>
+            <div class="btn-group" style="margin-top:24px;">
+                <button type="submit" class="btn btn-primary">添加城市</button>
+                <a href="{:U('City/doList')}" class="btn btn-outline">返回列表</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

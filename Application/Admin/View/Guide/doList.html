@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>攻略管理</title>
+    <link rel="stylesheet" href="__ROOT__/Public/Static/css/admin.css">
+</head>
+<body>
+    <div class="page-card">
+        <h5 class="page-title">攻略管理</h5>
+        <p class="page-subtitle">管理旅游攻略信息</p>
+        <hr class="divider">
+        <div class="filter-bar">
+            <form action="{:U('Guide/doList')}" method="get" style="display:flex; align-items:center; gap:12px;">
+                <select class="form-control" name="city_id">
+                    <option value="0">全部城市</option>
+                    <foreach name="cities" item="c">
+                        <option value="{$c.id}">{$c.name}</option>
+                    </foreach>
+                </select>
+                <button type="submit" class="btn btn-primary">查询</button>
+            </form>
+            <a href="{:U('Guide/doAdd')}" class="btn btn-primary">添加攻略</a>
+        </div>
+        <div class="table-wrap">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>标题</th>
+                        <th>所属城市</th>
+                        <th>天数</th>
+                        <th>难度</th>
+                        <th>浏览</th>
+                        <th>点赞</th>
+                        <th>是否热门</th>
+                        <th>发布时间</th>
+                        <th>管理</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <foreach name="data" item="vo">
+                        <tr>
+                            <td>{$vo.id}</td>
+                            <td><strong>{$vo.title}</strong></td>
+                            <td>{$vo.city_name}</td>
+                            <td>{$vo.days} 天</td>
+                            <td><span class="badge {$vo.difficulty=='困难'?'badge-warning':($vo.difficulty=='简单'?'badge-success':'badge-info')}">{$vo.difficulty}</span></td>
+                            <td>{$vo.views}</td>
+                            <td>{$vo.likes}</td>
+                            <td>
+                                <if condition="$vo['hot'] eq 1">
+                                    <span class="badge badge-warning">热门</span>
+                                <else/>
+                                    <span class="badge badge-gray">普通</span>
+                                </if>
+                            </td>
+                            <td>{$vo.create_time_text}</td>
+                            <td>
+                                <span class="row-action">
+                                    <a href="{:U('Guide/doDetail',array('id'=>$vo['id']))}">查看</a>
+                                    <a href="{:U('Guide/doEdit',array('id'=>$vo['id']))}">编辑</a>
+                                    <a href="{:U('Guide/doDel',array('id'=>$vo['id']))}" onclick="return confirm('确认删除吗？')">删除</a>
+                                </span>
+                            </td>
+                        </tr>
+                    </foreach>
+                </tbody>
+            </table>
+        </div>
+        <div class="pagination-wrap">
+            {$pageHtml}
+        </div>
+    </div>
+</body>
+</html>

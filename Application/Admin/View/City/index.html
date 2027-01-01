@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>城市管理</title>
+    <link rel="stylesheet" href="__ROOT__/Public/Static/css/admin.css">
+</head>
+<body>
+    <div class="page-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <h5 class="page-title">城市管理</h5>
+            <a href="/Admin/City/add" class="btn btn-primary">添加城市</a>
+        </div>
+        <p class="page-subtitle">管理景点所属城市信息</p>
+        <hr class="divider">
+        <form action="/Admin/City/index" method="get">
+            <div class="filter-bar">
+                <input type="text" name="keyword" class="form-control" placeholder="搜索城市..." value="<?php echo $keyword; ?>">
+                <button class="btn btn-primary" type="submit">搜索</button>
+            </div>
+        </form>
+        <div class="table-wrap">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>城市名称</th>
+                        <th>省份</th>
+                        <th>简介</th>
+                        <th>热门</th>
+                        <th>创建时间</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if(is_array($list)) foreach($list as $vo) { ?>
+                    <tr>
+                        <td><?php echo $vo['id']; ?></td>
+                        <td><strong><?php echo $vo['name']; ?></strong></td>
+                        <td><?php echo $vo['province']; ?></td>
+                        <td><?php echo mb_substr($vo['description'], 0, 30, 'utf-8'); ?>...</td>
+                        <td><?php echo $vo['hot'] ? '<span class="badge badge-warning">热门</span>' : '<span class="badge badge-gray">普通</span>'; ?></td>
+                        <td><?php echo $vo['create_time']; ?></td>
+                        <td>
+                            <span class="row-action">
+                                <a href="/Admin/City/edit/id/<?php echo $vo['id']; ?>">编辑</a>
+                                <a href="javascript:;" onclick="deleteCity(<?php echo $vo['id']; ?>)">删除</a>
+                            </span>
+                        </td>
+                    </tr>
+                    <?php } else { ?>
+                    <tr>
+                        <td colspan="7" class="empty-state"><div class="text">暂无数据</div></td>
+                    </tr>
+                    <?php } ?>
+                </tbody>
+            </table>
+        </div>
+        <div class="pagination-wrap">
+            <?php echo $pageHtml; ?>
+        </div>
+    </div>
+    <script>
+    function deleteCity(id) {
+        if (confirm('确定要删除这个城市吗？')) {
+            window.location.href = '/Admin/City/delete?id=' + id;
+        }
+    }
+    </script>
+</body>
+</html>

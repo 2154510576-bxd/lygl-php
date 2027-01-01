@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>景点详情</title>
+    <link rel="stylesheet" href="__ROOT__/Public/Static/css/admin.css">
+    <style>
+        .detail-title { font-size: 24px; font-weight: 700; color: var(--gray-900); margin: 0 0 8px 0; text-align: center; }
+        .detail-meta { font-size: 13px; color: var(--gray-400); text-align: center; margin-bottom: 28px; }
+        .detail-body { font-size: 15px; line-height: 1.8; color: var(--gray-700); margin-bottom: 28px; white-space: pre-wrap; }
+        .media-wrap { display: flex; justify-content: center; margin-bottom: 28px; padding: 20px; background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--radius-sm); }
+        .media-wrap img { max-width: 100%; border-radius: var(--radius-sm); display: block; }
+        .media-wrap audio, .media-wrap video { width: 100%; max-width: 560px; }
+    </style>
+</head>
+<body>
+<div class="page-card">
+    <h1 class="detail-title">{$data.title}</h1>
+    <div class="detail-meta">{$data.create_time}</div>
+    <hr class="divider" />
+    <div class="detail-body">{$data.content}</div>
+
+    <notempty name="data.file.id">
+        <div class="media-wrap">
+            <switch name="data.file.filetype">
+                <case value="image">
+                    <img src="__ROOT__/{$data.file.savepath}">
+                </case>
+                <case value="audio">
+                    <audio controls><source src="__ROOT__/{$data.file.savepath}" type="audio/mpeg"></audio>
+                </case>
+                <case value="video">
+                    <video controls><source src="__ROOT__/{$data.file.savepath}" type="video/mp4"></video>
+                </case>
+                <default />
+                    <a href="__ROOT__/{$data.file.savepath}" target="_blank" class="btn btn-outline">下载文件：{$data.file.filename}</a>
+            </switch>
+        </div>
+    </notempty>
+
+    <div style="text-align:center; margin-top:16px;">
+        <a href="javascript:history.back(-1);" class="btn btn-outline">返回</a>
+    </div>
+</div>
+</body>
+</html>

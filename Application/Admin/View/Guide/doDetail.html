@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>攻略详情</title>
+    <link rel="stylesheet" href="__ROOT__/Public/Static/css/admin.css">
+</head>
+<body>
+    <div class="page-card">
+        <h5 class="page-title">攻略详情</h5>
+        <p class="page-subtitle">查看攻略完整信息</p>
+        <hr class="divider">
+        <table class="detail-table">
+            <tr>
+                <td>ID</td>
+                <td>{$data.id}</td>
+            </tr>
+            <tr>
+                <td>攻略标题</td>
+                <td><strong>{$data.title}</strong></td>
+            </tr>
+            <tr>
+                <td>所属城市</td>
+                <td>{$data.city_name}</td>
+            </tr>
+            <tr>
+                <td>行程天数</td>
+                <td>{$data.days} 天</td>
+            </tr>
+            <tr>
+                <td>难度等级</td>
+                <td><span class="badge {$data.difficulty=='困难'?'badge-warning':($data.difficulty=='简单'?'badge-success':'badge-info')}">{$data.difficulty}</span></td>
+            </tr>
+            <tr>
+                <td>描述</td>
+                <td>{$data.description}</td>
+            </tr>
+            <tr>
+                <td>详情</td>
+                <td>{$data.content}</td>
+            </tr>
+            <tr>
+                <td>是否热门</td>
+                <td>
+                    <if condition="$data['hot'] eq 1">
+                        <span class="badge badge-warning">热门</span>
+                    <else/>
+                        <span class="badge badge-gray">普通</span>
+                    </if>
+                </td>
+            </tr>
+            <tr>
+                <td>浏览量</td>
+                <td>{$data.views}</td>
+            </tr>
+            <tr>
+                <td>点赞数</td>
+                <td>{$data.likes}</td>
+            </tr>
+            <tr>
+                <td>创建时间</td>
+                <td>{$data.create_time_text}</td>
+            </tr>
+            <tr>
+                <td>更新时间</td>
+                <td>{$data.update_time_text}</td>
+            </tr>
+        </table>
+        <div class="btn-group" style="margin-top:24px;">
+            <button type="button" class="btn btn-outline" onclick="history.back()">返回</button>
+        </div>
+    </div>
+</body>
+</html>

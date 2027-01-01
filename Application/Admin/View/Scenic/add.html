@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!--
+  视图文件：添加景点页面（Admin/Message/doAdd 或类似）
+  功能：提供表单，用于添加新的景点信息
+  包含：所属城市下拉选择、景点名称、类型、封面图片上传、简介、详细介绍、门票价格、开放时间、地址、评分、热门推荐等字段
+  表单提交到当前控制器的 doAdd 方法（{:U('doAdd')}）
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 视口设置，确保移动设备正确显示 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>添加景点</title>
+    <!-- 加载后台公共样式 -->
+    <link rel="stylesheet" href="__ROOT__/Public/Static/css/admin.css">
+</head>
+<body>
+    <!--
+      页面卡片容器，使用 'narrow' 类限制宽度，使表单居中且不至于太宽
+    -->
+    <div class="page-card narrow">
+        <!-- 页面标题 -->
+        <h5 class="page-title">添加景点</h5>
+        <!-- 页面副标题/说明文字 -->
+        <p class="page-subtitle">填写景点详细信息</p>
+        <!-- 分割线 -->
+        <hr class="divider">
+
+        <!--
+          表单开始
+          action 使用 {:U('doAdd')} 生成提交 URL（指向当前控制器的 doAdd 方法）
+          method="post" 以 POST 方式提交
+          enctype="multipart/form-data" 支持文件上传（封面图片）
+        -->
+        <form action="{:U('doAdd')}" method="post" enctype="multipart/form-data">
+
+            <!-- ===== 所属城市（下拉选择） ===== -->
+            <div class="form-group">
+                <label>所属城市</label>
+                <!--
+                  select 下拉框，name="city_id"
+                  required 属性表示必填
+                -->
+                <select name="city_id" class="form-control" required>
+                    <!-- 默认选项，提示用户选择 -->
+                    <option value="">请选择城市</option>
+                    <!--
+                      volist 标签：循环遍历控制器传递的 $cities 变量（城市列表）
+                      id="c" 定义循环变量名为 c
+                      每个 option 的 value 为城市 ID，显示文本为城市名称
+                    -->
+                    <volist name="cities" id="c">
+                        <option value="{$c.id}">{$c.name}</option>
+                    </volist>
+                </select>
+            </div>
+
+            <!-- ===== 景点名称 ===== -->
+            <div class="form-group">
+                <label>景点名称</label>
+                <input type="text" name="name" class="form-control" placeholder="请输入景点名称" required>
+            </div>
+
+            <!-- ===== 景点类型 ===== -->
+            <div class="form-group">
+                <label>景点类型</label>
+                <input type="text" name="type" class="form-control" placeholder="自然风光/人文古迹/博物馆/游乐园">
+            </div>
+
+            <!-- ===== 封面图片上传 ===== -->
+            <div class="form-group">
+                <label>封面图片</label>
+                <!-- 文件上传控件容器，包含文件输入框 -->
+                <div class="file-upload-wrap">
+                    <!--
+                      input type="file" 用于选择文件
+                      name="cover_img" 表单字段名
+                      accept="image/*" 限制只能选择图片类型文件
+                    -->
+                    <input type="file" name="cover_img" accept="image/*">
+                </div>
+                <!-- 辅助提示文字，说明支持的格式 -->
+                <small style="color:var(--gray-400);font-size:12px;">支持 jpg/png/gif 格式</small>
+            </div>
+
+            <!-- ===== 简介 ===== -->
+            <div class="form-group">
+                <label>简介</label>
+                <textarea name="description" class="form-control" rows="2" placeholder="请输入景点简介"></textarea>
+            </div>
+
+            <!-- ===== 详细介绍 ===== -->
+            <div class="form-group">
+                <label>详细介绍</label>
+                <textarea name="content" class="form-control" rows="4" placeholder="请输入详细介绍"></textarea>
+            </div>
+
+            <!-- ===== 门票价格（数字输入） ===== -->
+            <div class="form-group">
+                <label>门票价格（元）</label>
+                <input type="number" name="price" class="form-control" value="0" step="0.01">
+            </div>
+
+            <!-- ===== 开放时间 ===== -->
+            <div class="form-group">
+                <label>开放时间</label>
+                <input type="text" name="open_time" class="form-control" placeholder="08:30-17:00">
+            </div>
+
+            <!-- ===== 地址 ===== -->
+            <div class="form-group">
+                <label>地址</label>
+                <input type="text" name="address" class="form-control" placeholder="请输入景点地址">
+            </div>
+
+            <!-- ===== 评分（数字输入，限制范围 0-5） ===== -->
+            <div class="form-group">
+                <label>评分</label>
+                <input type="number" name="score" class="form-control" value="0" step="0.1" min="0" max="5">
+            </div>
+
+            <!-- ===== 热门推荐（下拉选择） ===== -->
+            <div class="form-group">
+                <label>热门推荐</label>
+                <select name="hot" class="form-control">
+                    <option value="0">否</option>
+                    <option value="1">是</option>
+                </select>
+            </div>
+
+            <!-- ===== 按钮组：提交 和 返回 ===== -->
+            <div class="btn-group" style="margin-top:24px;">
+                <!-- 提交按钮，类型为 submit，点击后提交表单 -->
+                <button type="submit" class="btn btn-primary">提交</button>
+                <!--
+                  返回按钮，类型为链接，跳转到列表页（doList）
+                  U('doList') 生成当前控制器下 doList 动作的 URL
+                -->
+                <a href="{:U('doList')}" class="btn btn-outline">返回</a>
+            </div>
+
+        </form>
+    </div>
+</body>
+</html>
