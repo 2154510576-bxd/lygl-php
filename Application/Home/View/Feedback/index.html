@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>反馈改进 - 旅游指南</title>
+    <link rel="stylesheet" href="__ROOT__/Public/Static/css/style.css">
+    <style>
+        .reply-section {
+            margin-top: 16px;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+        }
+        .reply-item {
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 6px;
+            position: relative;
+        }
+        .reply-item:last-child {
+            margin-bottom: 0;
+        }
+        .reply-name {
+            color: #9fd3ff;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .reply-content {
+            color: #f0f0f0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .reply-footer {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-top: 10px;
+        }
+        .reply-time {
+            color: #888;
+            font-size: 12px;
+        }
+        .no-reply {
+            color: #999;
+            font-size: 13px;
+            padding: 8px 0;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="row">
+        <div class="col-12">
+            <div class="section-card">
+                <h2 class="section-title">反馈改进</h2>
+
+                <!-- 反馈表单 -->
+                <div class="feedback-form">
+                    <h3 style="color:#fff; font-size:18px; margin-bottom:20px;">提交反馈</h3>
+                    <form action="{:U('Home/Feedback/submit')}" method="post">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="form-label">姓名</label>
+                                    <input type="text" name="name" class="form-input" placeholder="请输入您的姓名">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="form-label">联系电话</label>
+                                    <input type="text" name="phone" class="form-input" placeholder="请输入联系电话">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="form-label">反馈类型</label>
+                                    <select name="type" class="form-select" required>
+                                        <option value="">请选择</option>
+                                        <option value="1">咨询</option>
+                                        <option value="2">建议</option>
+                                        <option value="3">投诉</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">反馈内容</label>
+                            <textarea name="content" class="form-textarea" placeholder="请输入您的反馈内容..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">提交反馈</button>
+                    </form>
+                </div>
+
+                <!-- 反馈列表 -->
+                <h3 style="color:#fff; font-size:18px; margin-bottom:20px; margin-top:30px;">反馈列表</h3>
+                <foreach name="data" item="vo">
+                    <div class="message-item">
+                        <switch name="vo.type">
+                            <case value="1"><span class="message-type message-type-consult">咨询</span></case>
+                            <case value="2"><span class="message-type message-type-suggest">建议</span></case>
+                            <case value="3"><span class="message-type message-type-complaint">投诉</span></case>
+                            <default /><span class="message-type message-type-consult">咨询</span>
+                        </switch>
+                        <p class="message-content">{$vo.content}</p>
+
+                        <!-- 回复列表 -->
+                        <if condition="$vo['reply_count'] gt 0">
+                            <div class="reply-section">
+                                <foreach name="vo.replies" item="reply">
+                                    <div class="reply-item">
+                                        <div class="reply-name">
+                                            <if condition="$reply['name'] eq ''">官方回复</if>
+                                            <if condition="$reply['name'] neq ''">{$reply.name}</if>
+                                        </div>
+                                        <div class="reply-content">{$reply.content}</div>
+                                        <div class="reply-footer">
+                                            <span class="reply-time">{$reply.create_time|default='未知时间'}</span>
+                                        </div>
+                                    </div>
+                                </foreach>
+                            </div>
+                        <else/>
+                            <div class="reply-section">
+                                <div class="no-reply">暂无回复</div>
+                            </div>
+                        </if>
+
+                        <p class="message-time">
+                            <if condition="$vo['name'] neq ''">{$vo.name} - </if>
+                            {$vo.create_time|default='未知时间'}
+                            <span style="float:right;">官方回复 {$vo.reply_count} 条</span>
+                        </p>
+                    </div>
+                </foreach>
+                <empty name="data">
+                    <div class="empty-result">暂无反馈</div>
+                </empty>
+
+                <div class="pagination-wrapper">
+                    {$pageHtml}
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>{$data.name} - 旅游指南</title>
+		<style>
+			.detail-card { color: #fff; }
+			.detail-title { color: #fff; }
+			.detail-meta span { color: #fff; }
+			.detail-intro { color: #fff; }
+			.detail-intro h3 { color: #fff; }
+			.back-link { color: #fff; }
+			.text-muted { color: rgba(255,255,255,0.7) !important; }
+			.badge { color: #fff !important; }
+		</style>
+     </head>
+	<body>
+		<div class="row">
+			<div class="col-12">
+				<div class="detail-card">
+					<!-- 顶部大图 -->
+					<notempty name="data.cover_img">
+						<div class="detail-hero-img" style="background-image: url('{$data.cover_img}'); background-size: cover; background-position: center; display: block;">
+							<span style="display:none;">🏔️</span>
+						</div>
+					<else />
+						<div class="detail-hero-img">🏔️</div>
+					</notempty>
+
+					<!-- 标题 -->
+					<h1 class="detail-title">{$data.name}</h1>
+
+					<div class="detail-meta">
+						<span class="badge badge-info">{$data.city_name}</span>
+						<span class="badge badge-secondary">{$data.type_name}</span>
+					</div>
+
+					<!-- 景点介绍 -->
+					<div class="detail-intro">
+						<h3>景点介绍</h3>
+						<p>{$data.description|default='暂无简介'}</p>
+					</div>
+
+					<a href="javascript:history.back(-1);" class="back-link">← 返回上一页</a>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>
+
+<script>
+function switchTab(idx){
+    var tabs = document.querySelectorAll('.detail-tab');
+    var contents = document.querySelectorAll('.detail-tab-content');
+    for(var i=0;i<tabs.length;i++){
+        tabs[i].classList.remove('active');
+        contents[i].classList.remove('active');
+    }
+    tabs[idx].classList.add('active');
+    contents[idx].classList.add('active');
+}
+</script>

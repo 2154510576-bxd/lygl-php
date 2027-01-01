@@ -1,0 +1,30 @@
+<!-- Application/Home/View/layout.html 全局布局模板 -->
+ <!DOCTYPE html>
+ <html>
+ <head>
+		<meta charset="UTF-8">
+		<title>__TITLE__</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<link rel="stylesheet" href="__STATIC__/js/bootstrap.min.css">
+		<link rel="stylesheet" href="__STATIC__/css/style.css">
+		<script src="__STATIC__/js/jquery.min.js"></script>
+		<script src="__STATIC__/js/popper.min.js"></script>
+		<script src="__STATIC__/js/bootstrap.min.js"></script>
+</head>
+<body>
+	<div class="container">
+		<!-- 全局页头 -->
+		<include file="Public:header" />
+		<br/>
+		<!-- 导航 -->
+		<include file="Public:nav" />
+		<br/>
+		<!-- 页面主体内容占位符：
+		每个子页面的内容会自动替换到这里，无需单独调整布局 -->
+		{__CONTENT__}
+		<br/>
+		<!-- 全局页脚 -->
+		<include file="Public:footer" />
+	</div>
+ </body>
+ </html>

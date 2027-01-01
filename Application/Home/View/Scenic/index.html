@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>景点大全 - 旅游指南</title>
+     </head>
+	<body>
+		<div class="row">
+			<div class="col-12">
+				<div class="section-card">
+					<h2 class="section-title">景点大全</h2>
+
+					<!-- 筛选栏 -->
+					<div class="filter-bar">
+						<div class="filter-group">
+							<span class="filter-label">城市：</span>
+							<select class="filter-select" onchange="location.href=this.value">
+								<option value="{:U('Home/Scenic/index',array('type'=>$type))}">全部城市</option>
+								<foreach name="cities" item="c">
+									<option value="{:U('Home/Scenic/index',array('city_id'=>$c['id'],'type'=>$type))}" <eq name="city_id" value="$c['id']">selected</eq>>{$c.name}</option>
+								</foreach>
+							</select>
+						</div>
+						<div class="filter-group">
+							<span class="filter-label">类型：</span>
+							<select class="filter-select" onchange="location.href=this.value">
+								<option value="{:U('Home/Scenic/index',array('city_id'=>$city_id))}">全部类型</option>
+								<option value="{:U('Home/Scenic/index',array('type'=>'1','city_id'=>$city_id))}" <eq name="type" value="1">selected</eq>>观光</option>
+								<option value="{:U('Home/Scenic/index',array('type'=>'2','city_id'=>$city_id))}" <eq name="type" value="2">selected</eq>>娱乐</option>
+							</select>
+						</div>
+					</div>
+
+					<!-- 景点卡片网格 -->
+					<div class="row">
+						<foreach name="data" item="vo" key="k">
+							<div class="col-lg-4 col-md-6 mb-4">
+								<a href="{:U('Home/Scenic/detail',array('id'=>$vo['id']))}" class="scenic-card">
+									<notempty name="vo.cover_img">
+										<div class="scenic-card-img" style="background-image: url('{$vo.cover_img}'); background-size: cover; background-position: center;"></div>
+									<else />
+										<div class="scenic-card-img">🏔️</div>
+									</notempty>
+									<div class="scenic-card-body">
+										<h3 class="scenic-card-name">{$vo.name}</h3>
+										<p class="scenic-card-type"><span class="badge badge-info">{$vo.city_name}</span> <span class="badge badge-secondary">{$vo.type_name}</span></p>
+										<p class="scenic-card-desc">{$vo.description|default='暂无简介'|msubstr=0,50}</p>
+									</div>
+								</a>
+							</div>
+						</foreach>
+					</div>
+
+					<empty name="data">
+						<div class="empty-result">暂无景点数据</div>
+					</empty>
+
+					<div class="pagination-wrapper">
+						{$pageHtml}
+					</div>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>

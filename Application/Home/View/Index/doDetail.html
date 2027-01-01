@@ -1,0 +1,37 @@
+<div class="row">
+	<div class="col-12">
+		<div class="detail-card">
+			<h1 class="detail-title">{$data.title}</h1>
+			<p class="detail-time">{$data.create_time}</p>
+			<div class="detail-content">
+				{$data.content}
+			</div>
+
+			<notempty name="data.file.id">
+				<div class="mt-5">
+					<switch name="data.file.filetype">
+						<case value="image">
+							<img src="__ROOT__/{$data.file.savepath}" class="img-fluid" style="max-width: 100%; border-radius: 16px; box-shadow: 0 15px 40px rgba(0,0,0,0.3); display: block; margin: 20px auto;">
+						</case>
+						<case value="audio">
+							<audio controls style="width: 100%; margin: 20px 0;">
+								<source src="__ROOT__/{$data.file.savepath}" type="audio/mpeg">
+							</audio>
+						</case>
+						<case value="video">
+							<video controls style="width: 100%; max-width: 800px; display: block; margin: 20px auto; border-radius: 16px; box-shadow: 0 15px 40px rgba(0,0,0,0.3);">
+								<source src="__ROOT__/{$data.file.savepath}" type="video/mp4">
+							</video>
+						</case>
+						<default />
+						<a href="__ROOT__/{$data.file.savepath}" target="_blank" class="more-link" style="text-align: center; display: block;">
+							下载附件：{$data.file.filename} ↓
+						</a>
+					</switch>
+				</div>
+			</notempty>
+
+			<a href="javascript:history.back(-1);" class="back-link">← 返回上一页</a>
+		</div>
+	</div>
+</div>

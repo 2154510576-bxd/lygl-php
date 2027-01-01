@@ -1,0 +1,22 @@
+<div class="site-nav">
+    <a href="{:U('Home/Index/index')}" class="site-logo">
+        <span> 旅游指南</span>
+    </a>
+    <ul class="nav nav-pills">
+        <li class="nav-item">
+            <a class="nav-link {:is_active('index')}" href="{:U('Home/Index/index')}">首页</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {:is_active('scenic_index')}" href="{:U('Home/Scenic/index')}">景点大全</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {:is_active('guide_index')}" href="{:U('Home/Guide/index')}">旅游攻略</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {:is_active('feedback_index')}" href="{:U('Home/Feedback/index')}">反馈改进</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{:U('Admin/User/login')}">后台管理</a>
+        </li>
+    </ul>
+</div>

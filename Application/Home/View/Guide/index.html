@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>旅游攻略 - 旅游指南</title>
+     </head>
+	<body>
+		<div class="row">
+			<div class="col-12">
+				<div class="section-card">
+					<h2 class="section-title">旅游攻略</h2>
+
+					<!-- 筛选栏 -->
+					<div class="filter-bar">
+						<div class="filter-group">
+							<span class="filter-label">城市：</span>
+							<select class="filter-select" onchange="location.href=this.value">
+								<option value="{:U('Home/Guide/index')}">全部城市</option>
+								<foreach name="cities" item="c">
+									<option value="{:U('Home/Guide/index',array('city_id'=>$c['id'],'sort'=>$sort))}" <eq name="city_id" value="$c['id']">selected</eq>>{$c.name}</option>
+								</foreach>
+							</select>
+						</div>
+						<div class="filter-group">
+							<span class="filter-label">排序：</span>
+							<div class="filter-tag-group">
+								<a class="filter-tag <eq name='sort' value='views'>active</eq>" href="{:U('Home/Guide/index',array('city_id'=>$city_id,'sort'=>'views'))}">🔥 热门</a>
+								<a class="filter-tag <eq name='sort' value='likes'>active</eq>" href="{:U('Home/Guide/index',array('city_id'=>$city_id,'sort'=>'likes'))}">❤️ 点赞</a>
+								<a class="filter-tag <eq name='sort' value='latest'>active</eq>" href="{:U('Home/Guide/index',array('city_id'=>$city_id,'sort'=>'latest'))}">🕐 最新</a>
+							</div>
+						</div>
+					</div>
+
+					<!-- 攻略卡片网格 -->
+					<div class="row">
+						<foreach name="data" item="vo" key="k">
+							<div class="col-lg-4 col-md-6 mb-4">
+								<div class="guide-card">
+									<a href="{:U('Home/Guide/detail',array('id'=>$vo['id']))}" class="guide-card-link">
+										<h3 class="guide-card-title">{$vo.title}</h3>
+										<div class="guide-card-meta">
+									<div class="guide-card-stats">
+												<span class="guide-stat">👁 {$vo.views|default=0}</span>
+												<a href="{:U('Home/Guide/like',array('id'=>$vo['id']))}" class="like-heart-btn-inline <eq name='vo.liked' value='1'>liked</eq>">
+													<span class="heart-icon">❤</span>
+													<span class="like-count">{$vo.likes|default=0}</span>
+												</a>
+											</div>
+										</div>
+									</a>
+								</div>
+							</div>
+						</foreach>
+					</div>
+
+					<empty name="data">
+						<div class="empty-result">暂无攻略数据</div>
+					</empty>
+
+					<div class="pagination-wrapper">
+						{$pageHtml}
+					</div>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>

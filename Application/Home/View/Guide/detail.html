@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>{$data.title} - 旅游指南</title>
+     </head>
+	<body>
+		<div class="row">
+			<div class="col-12">
+				<div class="detail-card">
+					<h1 class="detail-title">{$data.title}</h1>
+					<p class="detail-time">发布时间：{$data.create_time|default='时间不详'} | 👁 {$data.views|default=0} | <a href="{:U('Home/Guide/like',array('id'=>$data['id'],'from'=>'detail'))}" class="like-heart-btn <eq name='data.liked' value='1'>liked</eq>">❤ <span>{$data.likes|default=0}</span></a></p>
+					<div class="detail-content">
+					<notempty name="data.description_html">
+						<h3 class="section-title">攻略描述</h3>
+						<div class="section-body">
+							{$data.description_html}
+						</div>
+					</notempty>
+					<notempty name="data.content_html">
+						<h3 class="section-title">攻略详情</h3>
+						<div class="section-body">
+							{$data.content_html}
+						</div>
+					</notempty>
+					<empty name="data.description_html">
+						<empty name="data.content_html">
+							暂无内容
+						</empty>
+					</empty>
+				</div>
+
+					<a href="javascript:history.back(-1);" class="back-link">← 返回上一页</a>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>
